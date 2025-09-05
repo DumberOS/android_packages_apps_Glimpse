@@ -12,6 +12,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.view.KeyEvent
 import android.view.View
 import android.webkit.MimeTypeMap
 import android.widget.LinearLayout
@@ -460,6 +461,26 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
         super.onConfigurationChanged(newConfig)
 
         updateSheetsHeight()
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> {
+                    if (viewPager.currentItem > 0) {
+                        viewPager.setCurrentItem(viewPager.currentItem - 1, true)
+                    }
+                    return true
+                }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                    if (viewPager.currentItem < mediaViewerAdapter.itemCount - 1) {
+                        viewPager.setCurrentItem(viewPager.currentItem + 1, true)
+                    }
+                    return true
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     private fun initData(data: List<Media>) {
