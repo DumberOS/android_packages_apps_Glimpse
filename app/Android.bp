@@ -71,7 +71,7 @@ prebuilt_etc {
     product_specific: true,
     sub_dir: "sysconfig",
     src: "initial-package-stopped-states-org.lineageos.glimpse.xml",
-    filename_from_src: true,
+    filename: "initial-package-stopped-states-org.dumberos.glimpse.xml",
 }
 
 prebuilt_etc {
@@ -79,5 +79,5 @@ prebuilt_etc {
     product_specific: true,
     sub_dir: "sysconfig",
     src: "preinstalled-packages-org.lineageos.glimpse.xml",
-    filename_from_src: true,
+    filename: "preinstalled-packages-org.dumberos.glimpse.xml",
 }
